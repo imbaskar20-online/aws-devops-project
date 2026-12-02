@@ -1,451 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
+pipeline {
 
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    agent any
 
-<title>AWS DevOps | CI/CD Automation</title>
-
-<style>
-
-/* GLOBAL */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #07152f;
-    color: white;
-}
-
-/* NAVBAR */
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #061126;
-    border-bottom: 1px solid #19365e;
-}
-
-.logo {
-    font-size: 26px;
-    font-weight: bold;
-    color: #00d9ff;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #00d9ff;
-}
-
-/* HERO SECTION */
-
-.hero {
-    min-height: 550px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 50px 20px;
-
-    background: linear-gradient(
-        135deg,
-        #07152f,
-        #063d78,
-        #0757a5
-    );
-}
-
-.badge {
-    border: 1px solid #00d9ff;
-    padding: 10px 20px;
-    border-radius: 30px;
-    color: #00d9ff;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(35px, 6vw, 65px);
-    margin-bottom: 10px;
-}
-
-.hero h1 span {
-    color: #00d9ff;
-}
-
-.hero p {
-    max-width: 700px;
-    line-height: 1.8;
-    color: #d5e4f5;
-    margin: 20px 0 30px;
-}
-
-.btn {
-    display: inline-block;
-    background: #00c9e8;
-    color: #06152e;
-    padding: 15px 30px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: white;
-    transform: translateY(-3px);
-}
-
-/* TECHNOLOGY SECTION */
-
-section {
-    padding: 75px 8%;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 35px;
-    margin-bottom: 45px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(220px, 1fr)
-    );
-    gap: 25px;
-}
-
-.card {
-    background: #102b50;
-    border: 1px solid #1d527f;
-    border-radius: 15px;
-    padding: 35px 25px;
-    text-align: center;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    border-color: #00d9ff;
-}
-
-.card h3 {
-    color: #00d9ff;
-    font-size: 23px;
-    margin-bottom: 15px;
-}
-
-.card p {
-    color: #c4d5e8;
-    line-height: 1.7;
-}
-
-/* WORKFLOW */
-
-.workflow {
-    background: #0b2040;
-    text-align: center;
-}
-
-.flow-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 35px;
-}
-
-.flow-box {
-    background: #123b68;
-    border: 1px solid #00d9ff;
-    padding: 20px 25px;
-    border-radius: 10px;
-    color: #00e5ff;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-.arrow {
-    color: #00d9ff;
-    font-size: 25px;
-}
-
-/* STATUS */
-
-.status {
-    text-align: center;
-}
-
-.status-box {
-    max-width: 600px;
-    margin: auto;
-    background: #102b50;
-    border: 1px solid #00d9ff;
-    padding: 30px;
-    border-radius: 12px;
-}
-
-.status-box h3 {
-    color: #00d9ff;
-    margin-bottom: 15px;
-}
-
-#websiteStatus {
-    color: #00ff9d;
-    font-weight: bold;
-}
-
-/* FOOTER */
-
-footer {
-    background: #061126;
-    text-align: center;
-    padding: 30px 15px;
-    color: #a8c1dd;
-    border-top: 1px solid #19365e;
-}
-
-footer span {
-    color: #00d9ff;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width: 600px) {
-
-    header {
-        flex-direction: column;
-        gap: 20px;
+    options {
+        timestamps()
     }
 
-    nav a {
-        margin: 0 8px;
-        font-size: 13px;
+    stages {
+
+        stage('GitHub Checkout') {
+            steps {
+                echo 'Downloading source code'
+
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Checking website files'
+
+                sh '''
+                    test -s index.html
+                '''
+
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+
+                echo 'Deploying website to Nginx'
+
+                sh '''
+                    install -m 644 index.html /var/www/html/index.html
+                '''
+
+            }
+        }
+
     }
 
-    .hero {
-        min-height: 450px;
+    post {
+
+        success {
+            echo 'Website deployed successfully!'
+        }
+
+        failure {
+            echo 'Build or deployment failed!'
+        }
+
     }
 
-    .section-title {
-        font-size: 28px;
-    }
-
-    .flow-container {
-        flex-direction: column;
-    }
-
-    .arrow {
-        transform: rotate(90deg);
-    }
 }
-
-</style>
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-
-<header>
-
-    <div class="logo">
-        AWS DevOps
-    </div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#technologies">Technologies</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#status">Status</a>
-    </nav>
-
-</header>
-
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-
-    <div class="badge">
-        🚀 AWS DevOps CI/CD Project
-    </div>
-
-    <h1>Automating Deployment</h1>
-
-    <h1>With <span>AWS & Jenkins</span></h1>
-
-    <p>
-        A professional CI/CD automation project
-        demonstrating continuous integration and
-        continuous deployment using GitHub,
-        Jenkins, AWS EC2 and Nginx.
-    </p>
-
-    <a href="#workflow" class="btn">
-        Explore Project ↓
-    </a>
-
-</section>
-
-
-<!-- TECHNOLOGIES -->
-
-<section id="technologies">
-
-    <h2 class="section-title">
-        Technologies Used
-    </h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>☁️ AWS EC2</h3>
-            <p>
-                Cloud server running Ubuntu
-                to host and deploy the website.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>⚙️ Jenkins</h3>
-            <p>
-                Automates the CI/CD pipeline
-                and runs project build tasks.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>🐙 GitHub</h3>
-            <p>
-                Stores project source code
-                and tracks code changes.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>🌐 Nginx</h3>
-            <p>
-                Serves the deployed website
-                to visitors through a browser.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- WORKFLOW -->
-
-<section class="workflow" id="workflow">
-
-    <h2 class="section-title">
-        CI/CD Workflow
-    </h2>
-
-    <div class="flow-container">
-
-        <div class="flow-box">GitHub</div>
-
-        <div class="arrow">→</div>
-
-        <div class="flow-box">Jenkins</div>
-
-        <div class="arrow">→</div>
-
-        <div class="flow-box">Build</div>
-
-        <div class="arrow">→</div>
-
-        <div class="flow-box">Deploy</div>
-
-        <div class="arrow">→</div>
-
-        <div class="flow-box">Nginx</div>
-
-    </div>
-
-    <p style="margin-top:35px;color:#c4d5e8;">
-
-        Code → Automation → Deployment → Live Website
-
-    </p>
-
-</section>
-
-
-<!-- STATUS -->
-
-<section class="status" id="status">
-
-    <h2 class="section-title">
-        Deployment Status
-    </h2>
-
-    <div class="status-box">
-
-        <h3>Website Status</h3>
-
-        <p id="websiteStatus">
-            Checking Website...
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <p>
-        Built as an AWS DevOps Learning Project
-    </p>
-
-    <p style="margin-top:10px;">
-        CI/CD Automation with <span>Jenkins</span>
-    </p>
-
-</footer>
-
-
-<!-- JAVASCRIPT -->
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function() {
-
-    const status = document.getElementById("websiteStatus");
-
-    status.textContent = "Website Loaded Successfully ✓";
-
-    console.log(
-        "AWS DevOps CI/CD Website Loaded Successfully"
-    );
-
-});
-
-</script>
-
-</body>
-</html>
