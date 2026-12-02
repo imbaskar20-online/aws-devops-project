@@ -1,29 +1,148 @@
-pipeline {
-    agent any
-
-    stages {
-        stage('Checkout') {
-            steps {
-                echo 'Code Checkout Successful'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                echo 'Build Started'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Testing Successful'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Deployment Started'
-            }
-        }
+sudo tee /var/www/html/index.html > /dev/null <<'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS DevOps | CI/CD Project</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: #f8fafc;
+      line-height: 1.6;
     }
-}
+    header {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #263247;
+    }
+    .logo { font-size: 22px; font-weight: bold; color: #38bdf8; }
+    .tag { color: #94a3b8; font-size: 14px; }
+    .hero {
+      min-height: 65vh;
+      padding: 90px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: radial-gradient(circle at top right, #12345a, #0b1220 55%);
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 7px 14px;
+      border: 1px solid #2563eb;
+      border-radius: 30px;
+      color: #7dd3fc;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+    h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.1; max-width: 850px; }
+    h1 span { color: #38bdf8; }
+    .intro { max-width: 650px; color: #cbd5e1; margin: 24px 0; font-size: 18px; }
+    .button {
+      display: inline-block;
+      background: #0284c7;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      width: fit-content;
+    }
+    section { padding: 65px 8%; }
+    h2 { font-size: 30px; margin-bottom: 28px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #111c2e;
+      border: 1px solid #263247;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h3 { color: #7dd3fc; margin-bottom: 10px; }
+    .card p { color: #cbd5e1; }
+    .pipeline {
+      background: #111c2e;
+      border-radius: 14px;
+      padding: 25px;
+      border: 1px solid #263247;
+      color: #cbd5e1;
+      text-align: center;
+    }
+    .pipeline strong { color: #38bdf8; }
+    footer {
+      padding: 25px 8%;
+      text-align: center;
+      color: #94a3b8;
+      border-top: 1px solid #263247;
+    }
+    @media (max-width: 600px) {
+      header { padding: 18px 6%; }
+      .hero, section { padding: 55px 6%; }
+      .tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AWS DevOps</div>
+    <div class="tag">Cloud • Automation • CI/CD</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">🚀 DevOps Portfolio Project</div>
+      <h1>Automating Deployment with <span>AWS & Jenkins</span></h1>
+      <p class="intro">
+        A hands-on CI/CD project demonstrating how code can be built and deployed
+        using Jenkins, GitHub, and an AWS EC2 server.
+      </p>
+      <a class="button" href="#project">Explore Project ↓</a>
+    </div>
+
+    <section id="project">
+      <h2>Project Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>☁️ AWS EC2</h3>
+          <p>Cloud server running Ubuntu to host and deploy the website.</p>
+        </div>
+        <div class="card">
+          <h3>🔧 Jenkins</h3>
+          <p>Automates the CI/CD pipeline and runs project build tasks.</p>
+        </div>
+        <div class="card">
+          <h3>📦 GitHub</h3>
+          <p>Stores project source code and tracks code changes.</p>
+        </div>
+        <div class="card">
+          <h3>🌐 Nginx</h3>
+          <p>Serves the deployed website to visitors through a web browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>CI/CD Workflow</h2>
+      <div class="pipeline">
+        <strong>GitHub</strong> &nbsp; → &nbsp; <strong>Jenkins</strong>
+        &nbsp; → &nbsp; <strong>Build</strong> &nbsp; → &nbsp;
+        <strong>Deploy</strong> &nbsp; → &nbsp; <strong>Nginx</strong>
+        <p style="margin-top:15px;">Code → Automation → Deployment → Live Website</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built as an AWS DevOps learning project | CI/CD with Jenkins
+  </footer>
+</body>
+</html>
+EOF
